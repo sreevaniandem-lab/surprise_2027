@@ -1,0 +1,221 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background:
+        radial-gradient(ellipse at top, #25205b 0%, transparent 55%),
+        linear-gradient(135deg, #070817, #100b27, #050611);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white 50%, transparent),
+        radial-gradient(2px 2px at 70% 20%, #b9a8ff 50%, transparent),
+        radial-gradient(2px 2px at 40% 80%, white 50%, transparent),
+        radial-gradient(2px 2px at 85% 70%, #ffd88a 50%, transparent),
+        radial-gradient(2px 2px at 15% 75%, white 50%, transparent);
+    background-size: 250px 250px;
+    animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.35; }
+    to { opacity: 1; }
+}
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 25px;
+    text-align: center;
+}
+
+.screen {
+    animation: appear 1.2s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.top-label {
+    color: #d8baff;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 28px;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 75px);
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+h1 span {
+    background: linear-gradient(90deg, #b9a0ff, #ffe2a6);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    color: #c5c0dd;
+    margin-top: 22px;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 45px auto;
+}
+
+.time-box {
+    width: 105px;
+    padding: 20px 10px;
+    border: 1px solid #7966b5;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 25px rgba(153, 116, 255, 0.12);
+    backdrop-filter: blur(10px);
+}
+
+.time-box span {
+    display: block;
+    font-size: 35px;
+    font-weight: 700;
+    color: #ffe0a2;
+}
+
+.time-box small {
+    display: block;
+    margin-top: 8px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #c8bce9;
+}
+
+.bottom-text {
+    color: #d4c5ff;
+    font-size: 12px;
+    letter-spacing: 4px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { opacity: 0.5; }
+    to {
+        opacity: 1;
+        text-shadow: 0 0 15px #c3a3ff;
+    }
+}
+
+/* Celebration */
+
+.sparkle {
+    color: #ffda91;
+    font-size: 35px;
+    letter-spacing: 15px;
+    margin-bottom: 20px;
+}
+
+.happy {
+    font-size: clamp(35px, 7vw, 75px);
+    background: linear-gradient(90deg, #ffe6a7, #c6a6ff, #fff0bd);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.year {
+    font-size: clamp(85px, 18vw, 155px);
+    line-height: 1.1;
+    background: linear-gradient(180deg, #fff4cb, #e4b7ff, #a48aff);
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 35px rgba(193, 153, 255, 0.15);
+}
+
+.message {
+    max-width: 580px;
+    margin: 20px auto;
+    color: #ded9f2;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.special-wish {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: #ffe0a2;
+    font-size: 16px;
+    margin-top: 30px;
+}
+
+.signature {
+    margin-top: 45px;
+    color: #c6b3ee;
+    font-size: 11px;
+    letter-spacing: 5px;
+}
+
+@media (max-width: 500px) {
+    .time-box {
+        width: 75px;
+        padding: 15px 5px;
+    }
+
+    .time-box span {
+        font-size: 27px;
+    }
+
+    .countdown {
+        gap: 8px;
+    }
+
+    .message {
+        font-size: 15px;
+    }
+
+    .top-label {
+        letter-spacing: 3px;
+    }
+}
